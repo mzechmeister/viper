@@ -23,11 +23,16 @@ def read_tpl(tplname, inst='inst_TLS.py', order=20, targ='None', wmin=3500, wmax
     if str(p3orig) == 'IDP':
         # direct read-in of spectra with ESO phase-3 format
         # from https://archive.eso.org/scienceportal/home
-        # (HARPS, ESPRESSO, UVES ect)        
+        # (HARPS, ESPRESSO, UVES ect)              
+        
         f = hdu[1].data        
         wave = f[0][0]
-        spec = f[0][1]         
-        wave = airtovac(wave)
+        spec = f[0][1]               
+        
+        if instr in ('CRIRES', 'XSHOOTER'): wave *= 10
+        
+        if instr not in ('ESPRESSO', 'NIRPS', 'CRIRES'):
+            wave = airtovac(wave)
  
         successful_read = 1
     
