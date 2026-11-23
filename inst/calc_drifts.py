@@ -9,7 +9,7 @@ from astropy.io import fits
 
 def barycorr(obs, sa, inst):
     # get instrument location from instrument file 
-    inst_location = getattr(inst, 'location', None)
+    inst_location = getattr(inst, 'location', obs.location)
     
     # Barycentric Earth motion
     # try inst_loc, otherwise obs.loc
