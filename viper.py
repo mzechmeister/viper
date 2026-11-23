@@ -600,6 +600,7 @@ def fit_chunk(order, chunk, obs):
         if (nr_k1 != nr_k2) or ('tell' in wgt):
             par5, e_params = S_mod.fit(pixel_ok, spec_obs_ok, par3, dx=0.1*show, sig=sig[i_ok], res=(not createtpl)*show, rel_fac=createtpl*show)
             par = par5
+                      
        
     if createtpl:
         if tplname:
@@ -619,8 +620,8 @@ def fit_chunk(order, chunk, obs):
         # remove regions with strong telluric lines
         spec_cor[gas_model<0.2] = np.nan
         #spec_cor[spec_cor<3*err_cor] = np.nan
-        spec_cor[spec_cor<0.01] = np.nan
-
+        spec_cor[spec_cor<=0.0] = np.nan
+   
         # select wavelength solution for the created template
         if tpl_wave in ('initial', 'berv'):
             # use wavelength solution from input file
@@ -940,7 +941,7 @@ for n, obsname in enumerate(obsnames):
         berv = obs.berv		# use barycetric motion from inst file, if given
     except:
         berv = calc_drifts.barycorr(obs, sa, Inst)
-        
+
     bjd = obs.bjd.jd
     
     # use gievn RV value as start value; helpful for large RV shifts
@@ -1057,9 +1058,9 @@ if createtpl:
         gplot.xlabel('"Vacuum wavelength [Å]"')
         gplot.ylabel('"flux"')
         gplot.yrange("[%g:%g]" % (0, 2))
-        gplot(1e8/wave_tpl_new[orders_ok[0]], spec_tpl_new[orders_ok[0]] , 'w l lc 7 t ""')
+        gplot(wave_tpl_new[orders_ok[0]], spec_tpl_new[orders_ok[0]] , 'w l lc 7 t ""')
         for order in orders_ok:       
-            gplot+(1e8/wave_tpl_new[order], spec_tpl_new[order] , 'w l lc 7 t ""')
+            gplot+(wave_tpl_new[order], spec_tpl_new[order] , 'w l t ""')
         pause()    
 
     Inst.write_fits(wave_tpl_new, spec_tpl_new, err_tpl_new, obsnames, tag)
