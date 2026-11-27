@@ -131,7 +131,7 @@ class observation:
         # convertion between nm and Angstroem
         if self.instr in ('CRIRES', 'XSHOOTER'): wave *= 10
         
-        if self.instr not in ('ESPRESSO', 'NIRPS', 'CRIRES'): 
+        if self.instr not in ('ESPRESSO', 'NIRPS', 'CRIRES', 'CORALIE'): 
             wave = airtovac(wave)
 
         pixel = np.arange(spec.size)
