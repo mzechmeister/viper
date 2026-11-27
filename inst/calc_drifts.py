@@ -9,13 +9,17 @@ from astropy.io import fits
 
 def barycorr(obs, sa, inst):
     # get instrument location from instrument file 
-    inst_location = getattr(inst, 'location', obs.location)
+    
+    try:
+        # mainly for ESO Phase 3 data
+        inst_location = obs.location
+    except:
+        inst_location = getattr(inst, 'location', 'None')
     
     # Barycentric Earth motion
-    # try inst_loc, otherwise obs.loc
     berv = obs.targ.radial_velocity_correction(obstime=obs.bjd, location=inst_location)        
     berv = (berv-sa).to_value(u.km/u.s)
-        
+    
     return berv
     
 def proper_motion(midtime, target):
